@@ -1,0 +1,426 @@
+/* GLOBAL RESET & TYPOGRAPHY */
+:root {
+    --color-red: #E31C3D; 
+    --color-white: #FFFFFF;
+    --color-bg-light: #F8F8F8;
+    --color-red-dark: #A0102B; 
+    --font-primary: 'Poppins', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    background-color: var(--color-white);
+    color: #333;
+    scroll-behavior: smooth; 
+}
+
+a {
+    color: var(--color-red);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #A0102B; 
+}
+
+/* UTILITIES */
+.text-center { text-align: center; }
+.full-height { height: 100vh; }
+.flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.hidden { display: none !important; }
+.section { padding: 4rem 1rem; }
+.padding-y { padding-top: 5rem; padding-bottom: 5rem; }
+.margin-top-large { margin-top: 3rem; }
+.margin-bottom-medium { margin-bottom: 2rem; }
+.bg-light { background-color: var(--color-bg-light); }
+.bg-red-dark { background-color: var(--color-red-dark); }
+.color-white { color: var(--color-white); }
+
+/* HEADINGS & BUTTONS */
+.main-heading {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--color-red);
+    opacity: 0; 
+}
+.tagline {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #666;
+    margin-top: 10px;
+    opacity: 0; 
+    transition: opacity 1s ease 1.5s; 
+}
+.section-heading {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+.cta-button {
+    background-color: var(--color-red);
+    color: var(--color-white);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 10px rgba(227, 28, 61, 0.3);
+}
+.cta-button:hover {
+    background-color: #A0102B;
+    transform: translateY(-2px);
+}
+.cta-button.secondary.white-border {
+    background-color: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+    box-shadow: none;
+}
+.cta-button.secondary.white-border:hover {
+    background-color: var(--color-white);
+    color: var(--color-red-dark);
+}
+
+/* 1. HERO SECTION */
+#hero {
+    background: var(--color-white);
+    position: relative;
+    overflow: hidden; 
+}
+.scroll-down-arrow {
+    position: absolute;
+    bottom: 50px;
+    color: var(--color-red);
+    opacity: 0; 
+    animation: bounce 1.5s infinite 2s ease-in-out; 
+    transition: opacity 0.5s;
+}
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* 2. SERVICES GRID */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.service-box {
+    background-color: var(--color-white);
+    padding: 2rem 1rem;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid var(--color-bg-light);
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.service-box i {
+    color: var(--color-red);
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+.service-box:hover {
+    border-color: var(--color-red);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(227, 28, 61, 0.1);
+}
+
+/* 3. ABOUT US SECTION */
+#about-us {
+    background-color: var(--color-white);
+}
+.about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.about-content {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+.about-text {
+    flex: 2;
+}
+.about-text p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #555;
+}
+.commitment-tag {
+    font-weight: 600;
+    color: var(--color-red-dark) !important;
+    font-style: italic;
+    margin-top: 1.5rem !important;
+}
+
+/* Updated Logo Placeholder */
+.about-image-placeholder {
+    flex: 1;
+    min-height: 250px;
+    background-color: var(--color-bg-light);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+    font-weight: 300;
+}
+.about-logo-image {
+    max-width: 250px; /* Make the logo slightly bigger here */
+    height: auto;
+    animation: fadeInScale 1s ease-out;
+}
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+
+/* Founder Profiles Grid */
+.about-founders {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-bg-light);
+}
+.founder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.founder-card {
+    background-color: var(--color-bg-light);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.founder-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Make the image circular */
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 4px solid var(--color-red);
+}
+.founder-info {
+    text-align: left;
+    width: 100%;
+}
+.founder-info h4 {
+    color: var(--color-red);
+    margin-bottom: 0.25rem;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-align: center;
+}
+.founder-role {
+    color: #666;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-style: italic;
+    font-size: 0.95rem;
+    text-align: center;
+}
+.founder-details {
+    list-style: none;
+    padding: 0;
+}
+.founder-details li {
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+.founder-details i {
+    color: var(--color-red-dark);
+    margin-right: 0.5rem;
+}
+
+/* 4. PORTFOLIO SHOWCASE */
+.portfolio-filter-info {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+}
+#current-filter-text {
+    color: var(--color-red);
+    text-transform: capitalize;
+}
+.showcase-section {
+    max-width: 1000px;
+    margin: 3rem auto;
+}
+.showcase-subheading {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-red);
+    border-bottom: 2px solid var(--color-bg-light);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Slideshow Container */
+.slideshow-container {
+    max-width: 1000px;
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    aspect-ratio: 16/9;
+    margin-bottom: 4rem;
+}
+
+/* Individual Slideshow Image (The Slide) */
+.showcase-image.my-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+/* Animations for Slide Transition (Slide-in and Fade-out) */
+.fade-in-slide {
+    display: block;
+    animation-name: slideAndFadeIn;
+    animation-duration: 1.5s;
+    animation-fill-mode: forwards;
+    z-index: 10;
+}
+
+@keyframes slideAndFadeIn {
+    0% { 
+        opacity: 0; 
+        transform: translateX(100%);
+    }
+    30% { 
+        opacity: 1;
+        transform: translateX(0);
+    }
+    70% { 
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% { 
+        opacity: 0; 
+        transform: translateX(0);
+    }
+}
+
+
+/* Video Grid Display */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.video-thumbnail-link {
+    display: block;
+    text-align: center;
+    color: #333;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease-out;
+}
+.video-thumbnail-link.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.video-thumbnail {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; 
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.video-thumbnail i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--color-white);
+    opacity: 0.8;
+    transition: opacity 0.3s, color 0.3s;
+}
+.video-thumbnail:hover i {
+    opacity: 1;
+    color: var(--color-red); 
+}
+.video-thumbnail-link p {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+/* 5. PHOTOGRAPHER HUB & FOOTER */
+footer {
+    background-color: #111;
+    color: var(--color-white);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+}
+footer a {
+    color: var(--color-white);
+    margin: 0 0.5rem;
+    font-size: 1.2rem;
+}
+footer a:hover {
+    color: var(--color-red);
+}
+
+/* MEDIA QUERIES for Mobile Optimization */
+@media (max-width: 768px) {
+    .main-heading {
+        font-size: 1.8rem;
+    }
+    .service-grid {
+        grid-template-columns: 1fr 1fr; 
+    }
+    .about-content {
+        flex-direction: column;
+    }
+    .about-image-placeholder {
+        min-height: 150px;
+    }
+    .about-logo-image {
+        max-width: 150px; 
+    }
+    .founder-grid {
+        grid-template-columns: 1fr; /* Stack profiles vertically on mobile */
+    }
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+}
